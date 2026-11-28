@@ -52,5 +52,4 @@ jobs:
             exit 1
           fi
 
-          turso auth login --headless
           turso db shell "$TURSO_DATABASE_NAME" < "$migration_file"
