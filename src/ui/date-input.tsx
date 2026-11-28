@@ -96,7 +96,6 @@ export default function DateInput({
 
       if (!isControlled) setInternalValue(newRange)
       onChange?.(newRange)
-      if (newRange.from && newRange.to) closeModal()
       return
     }
 
@@ -304,19 +303,37 @@ export default function DateInput({
                 <div className="grid grid-cols-4 gap-2">
                   {Array.from({ length: 12 }, (_, monthIndex) => {
                     const monthDate = new Date(year, monthIndex, 1)
+                    const monthKey = year * 12 + monthIndex
+                    const range = isRange ? (selectedValue as DateRange | null) : null
+                    const fromMonthKey = range?.from
+                      ? range.from.getFullYear() * 12 + range.from.getMonth()
+                      : null
+                    const toMonthKey = range?.to ? range.to.getFullYear() * 12 + range.to.getMonth() : null
 
                     const isSelected =
                       !isRange &&
                       selectedValue instanceof Date &&
                       selectedValue.getFullYear() === year &&
                       selectedValue.getMonth() === monthIndex
+                    const isSelectedStart = isRange && fromMonthKey === monthKey
+                    const isSelectedEnd = isRange && toMonthKey === monthKey
+                    const isInRange =
+                      isRange &&
+                      fromMonthKey !== null &&
+                      toMonthKey !== null &&
+                      monthKey >= Math.min(fromMonthKey, toMonthKey) &&
+                      monthKey <= Math.max(fromMonthKey, toMonthKey)
 
                     return (
                       <Button
                         key={monthIndex}
                         onClick={() => handleMonthClick(monthIndex)}
                         className={cx('h-9 justify-center px-3', {
-                          'bg-orange-500 text-orange-50 hover:bg-orange-600 hover:text-white': isSelected,
+                          'bg-neutral-100 rounded-none': isInRange,
+                          'bg-orange-500 text-orange-50 hover:bg-orange-600 hover:text-white':
+                            isSelected || isSelectedStart || isSelectedEnd,
+                          'rounded-l-md': isSelectedStart,
+                          'rounded-r-md': isSelectedEnd,
                         })}
                         variant="transparent"
                       >
