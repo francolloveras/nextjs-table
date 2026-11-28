@@ -36,8 +36,8 @@ jobs:
           : "${TURSO_API_TOKEN:?Add the Turso Platform API token as the TURSO_API_TOKEN GitHub secret.}"
           : "${TURSO_DATABASE_NAME:?Add the Turso database name as the TURSO_DATABASE_NAME GitHub variable.}"
 
-          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
-            echo "Run this workflow from the main branch."
+          if [[ "$GITHUB_REF" != "refs/heads/master" ]]; then
+            echo "Run this workflow from the master branch."
             exit 1
           fi
 
