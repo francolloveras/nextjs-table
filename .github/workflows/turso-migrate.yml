@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     env:
-      TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+      TURSO_API_TOKEN: ${{ secrets.TURSO_API_TOKEN }}
       TURSO_DATABASE_NAME: ${{ vars.TURSO_DATABASE_NAME }}
       MIGRATION: ${{ inputs.migration }}
 
@@ -32,6 +32,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
+          : "${TURSO_API_TOKEN:?Add the Turso Platform API token as the TURSO_API_TOKEN GitHub secret.}"
+          : "${TURSO_DATABASE_NAME:?Add the Turso database name as the TURSO_DATABASE_NAME GitHub variable.}"
 
           if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
             echo "Run this workflow from the main branch."
