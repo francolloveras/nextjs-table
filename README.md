@@ -1,3 +1,5 @@
+![Demo picture](https://francolloveras.com/nextjs-table/public/demo.png)
+
 # Next.js Table
 
 An interactive, server-rendered table build with Next.js and Prisma OR with pagination, searching, sorting, column visibility, and
