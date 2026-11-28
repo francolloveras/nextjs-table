@@ -30,7 +30,7 @@ export default function TableActions({ children }: { children: React.ReactNode }
             className="z-20 w-52 rounded-md border border-neutral-200 bg-white p-1 text-sm text-neutral-900 shadow-sm"
           >
             {children === false ? (
-              <p className="px-2 py-1.5 italic text-neutral-800">Sin acciones disponibles</p>
+              <p className="px-2 py-1.5 italic text-neutral-800">No actions available</p>
             ) : (
               children
             )}

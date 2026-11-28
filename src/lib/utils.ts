@@ -53,7 +53,17 @@ export const parse = {
   },
 
   parseCents(value: string) {
-    const amount = Number(value)
+    const trimmedValue = value.trim()
+    const isParenthesizedNegative = /^\(.*\)$/.test(trimmedValue)
+    const normalizedValue = trimmedValue
+      .replace(/[,$\s]/g, '')
+      .replace(/^\((.*)\)$/, '$1')
+      .replace(/^\+/, '')
+
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalizedValue)) return -1
+
+    const parsedAmount = Number(normalizedValue)
+    const amount = isParenthesizedNegative ? -Math.abs(parsedAmount) : parsedAmount
 
     return Number.isFinite(amount) ? Math.round(amount * 100) : -1
   },

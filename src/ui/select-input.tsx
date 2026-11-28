@@ -151,7 +151,7 @@ export default function SelectInput({
                       .filter((option) => selectedValues.includes(option.value))
                       .map((option) => option.label)
                       .join(', ')
-                : (placeholder ?? 'Seleccionar')}
+                : (placeholder ?? 'Select')}
             </span>
           )}
           <Icon
@@ -201,7 +201,7 @@ export default function SelectInput({
                     )
                   })
                 ) : (
-                  <p className="px-2 py-1.5 italic text-neutral-800">No hay opciones para mostrar.</p>
+                  <p className="px-2 py-1.5 italic text-neutral-800">No options to display.</p>
                 )}
               </div>
             </div>

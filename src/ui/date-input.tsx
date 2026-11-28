@@ -187,22 +187,22 @@ export default function DateInput({
 
   const children = (() => {
     if (isRange && (selectedValue as DateRange | null)?.from) {
-      return `${(selectedValue as DateRange).from?.toLocaleDateString('es-AR', { dateStyle: 'short' })} - ${(selectedValue as DateRange).to?.toLocaleDateString('es-AR', { dateStyle: 'short' }) ?? ''}`
+      return `${(selectedValue as DateRange).from?.toLocaleDateString('en-US', { dateStyle: 'short' })} - ${(selectedValue as DateRange).to?.toLocaleDateString('en-US', { dateStyle: 'short' }) ?? ''}`
     }
 
     if (!isRange && selectedValue instanceof Date) {
       return variant === 'datetime'
-        ? selectedValue.toLocaleString('es-AR', {
-            hourCycle: 'h24',
+        ? selectedValue.toLocaleString('en-US', {
+            hour12: true,
             timeStyle: 'short',
             dateStyle: 'short',
           })
         : variant === 'month'
-          ? selectedValue.toLocaleDateString('es-AR', { month: 'long', year: 'numeric' })
-          : selectedValue.toLocaleDateString('es-AR', { dateStyle: 'short' })
+          ? selectedValue.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+          : selectedValue.toLocaleDateString('en-US', { dateStyle: 'short' })
     }
 
-    return placeholder ?? 'Seleccionar fecha'
+    return placeholder ?? 'Select date'
   })()
 
   const days = (() => {
@@ -267,7 +267,7 @@ export default function DateInput({
           <span
             className={cx('line-clamp-1 leading-none pr-7 text-left', {
               'pl-7': icon,
-              'text-neutral-1000': children !== placeholder && children !== 'Seleccionar fecha',
+              'text-neutral-1000': children !== placeholder && children !== 'Select date',
             })}
           >
             {children}
@@ -291,7 +291,7 @@ export default function DateInput({
                   )}
                 </div>
                 <p className="text-sm font-medium">
-                  {!isMonth && currentDate.toLocaleString('default', { month: 'short' }).toUpperCase()} {year}
+                  {!isMonth && currentDate.toLocaleString('en-US', { month: 'short' }).toUpperCase()} {year}
                 </p>
                 <div className="flex gap-x-1">
                   {!isMonth && (
@@ -321,7 +321,7 @@ export default function DateInput({
                         variant="transparent"
                       >
                         {monthDate
-                          .toLocaleString('es-AR', {
+                          .toLocaleString('en-US', {
                             month: 'short',
                           })
                           .replace('.', '')}
@@ -331,7 +331,7 @@ export default function DateInput({
                 </div>
               ) : (
                 <div className="grid grid-cols-7 justify-items-center">
-                  {['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'].map((day) => (
+                  {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
                     <p key={day} className="pb-2 text-neutral-800">
                       {day}
                     </p>
@@ -430,10 +430,10 @@ export default function DateInput({
               <div className="-mx-3 my-1 h-px border-t border-neutral-200" />
               <div className="flex gap-x-2">
                 <Button onClick={closeModal} variant="outline" className="h-8">
-                  Cancelar
+                  Cancel
                 </Button>
                 <Button onClick={closeModal} className="h-8">
-                  Aplicar
+                  Apply
                 </Button>
               </div>
             </div>

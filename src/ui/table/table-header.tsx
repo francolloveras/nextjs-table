@@ -357,16 +357,16 @@ function FilterModal<Data, Model extends TableModel>({
         const formatOptions: Intl.DateTimeFormatOptions | undefined =
           column.type === 'period' ? { month: 'short', year: 'numeric' } : undefined
 
-        return `${getFilterDate(from, column.type)?.toLocaleDateString('es-AR', formatOptions) ?? ''} - ${getFilterDate(to, column.type)?.toLocaleDateString('es-AR', formatOptions) ?? ''}`
+        return `${getFilterDate(from, column.type)?.toLocaleDateString('en-US', formatOptions) ?? ''} - ${getFilterDate(to, column.type)?.toLocaleDateString('en-US', formatOptions) ?? ''}`
       }
     }
 
     if (column.type === 'date') {
-      return parse.toDate(value)?.toLocaleDateString('es-AR')
+      return parse.toDate(value)?.toLocaleDateString('en-US')
     }
 
     if (column.type === 'period') {
-      return getFilterDate(value, column.type)?.toLocaleDateString('es-AR', { month: 'long', year: 'numeric' })
+      return getFilterDate(value, column.type)?.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
     }
 
     return value
@@ -435,7 +435,7 @@ function FilterModal<Data, Model extends TableModel>({
             <SelectInput
               type="single"
               name={`${name}-filter-condition`}
-              placeholder="Seleccionar condición"
+              placeholder="Select condition"
               onChange={(option) => updateFilter({ name, condition: option as TableFilterConditions })}
               value={condition ?? ''}
               options={column.filterConditions!.map((value) => ({
@@ -463,7 +463,7 @@ function FilterModal<Data, Model extends TableModel>({
                             onChange: (option) => updateFilter({ name, condition, value: option }),
                           })}
                       options={column.lookup}
-                      placeholder={multiCondition ? 'Seleccionar valores' : 'Seleccionar valor'}
+                      placeholder={multiCondition ? 'Select values' : 'Select value'}
                       disabled={!condition}
                       disableSupportingText
                     />
@@ -491,8 +491,8 @@ function FilterModal<Data, Model extends TableModel>({
                   <p className="flex items-start gap-1.5 ml-6 text-xs text-neutral-800">
                     <Icon icon="info" className="size-5" />
                     {column.type === 'date'
-                      ? 'Selecciona dos fechas para definir el rango de búsqueda.'
-                      : 'Escribe los valores separados por coma para filtrar entre ellos.'}
+                      ? 'Select two dates to define the search range.'
+                      : 'Enter comma-separated values to filter between them.'}
                   </p>
                 )}
                 {numberCondition && (
